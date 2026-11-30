@@ -6,9 +6,9 @@ PACKAGE = mumps
 PACKAGEVERSION = 5.9.0
 MODE = mpi
 
-EXISTENCETEST = \
-		     --title "settings file" \
-		     --dir dir Makefile.inc
+# EXISTENCETEST = \
+# 		     --title "settings file" \
+# 		     --dir dir Makefile.inc
 
 EXISTENCETEST = \
 		     --title "c single header" \
