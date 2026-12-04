@@ -5,7 +5,7 @@
 ################################################################
 
 PACKAGE = hypre
-PACKAGEVERSION = 3.2.0
+PACKAGEVERSION = 3.2.1-i32
 MODE = mpi
 
 EXISTENCETEST = \
