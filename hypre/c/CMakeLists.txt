@@ -9,14 +9,12 @@ find_package( MPI )
 # find_package( PkgConfig REQUIRED )
 find_package( HYPRE REQUIRED )
 
-message( STATUS "Hypre includes: ${HYPRE_INCLUDE_DIRS}" )
-message( STATUS "Hypre library dirs: ${HYPRE_LIBRARY_DIRS}" )
-message( STATUS "Hypre libraries: ${HYPRE_LIBRARIES}" )
-
-target_link_libraries( ${PROJECTNAME} PUBLIC HYPRE::HYPRE )
+target_link_libraries(
+  ${PROJECTNAME} PUBLIC HYPRE::HYPRE
+)
 
 target_link_libraries(
-        ${PROJECTNAME} PUBLIC m
-	)
+  ${PROJECTNAME} PUBLIC m
+)
 
 install( TARGETS ${PROJECTNAME} DESTINATION . )
