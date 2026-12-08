@@ -7,6 +7,7 @@
 PACKAGE = arpack
 PACKAGEVERSION = 3.9.1
 MODE = seq
+COMPILER==gcc MODULES += mkl
 
 EXISTENCETEST = \
 	      --title "header in arpack subdir" \
