@@ -1,0 +1,8 @@
+PACKAGE = meson
+PACKAGEVERSION = 1.12.1
+MODE = seq
+
+EXISTENCETEST = \
+              --title "executable" \
+              --run --run_args '\--version' \
+              --dir bin meson

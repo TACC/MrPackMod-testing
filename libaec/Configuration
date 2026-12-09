@@ -13,5 +13,5 @@ EXISTENCETEST = \
 
 EXISTENCETEST = \
 	      --title "cmake modules" \
-	      lib/cmake/libaec/libaec-config.cmake
+	      --dir lib cmake/libaec/libaec-config.cmake
 
