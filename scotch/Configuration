@@ -1,0 +1,40 @@
+##
+## MrPackMod tests for scotch, the sequential version
+##
+
+PACKAGE = scotch
+PACKAGEVERSION = 7.0.12
+MODE = seq
+
+EXISTENCETEST = \
+		     --title "random executable" \
+		     --dir bin gbase
+
+EXISTENCETEST = \
+		     --title "c header" \
+		     --dir inc scotch.h
+
+EXISTENCETEST = \
+		     --title "f header" \
+		     --dir inc scotchf.h
+
+EXISTENCETEST = \
+		     --title "lib" \
+		     --dir lib libscotch.so
+
+exit unconverted cmake tests
+
+case $version in 
+    ( *32 ) 
+    ../cmake_test_driver.sh ${standardflags} -l ${logfile} -r \
+	--title "check 32bit int" \
+	checkint32.cxx
+    ;;
+    ( *64 )
+    ../cmake_test_driver.sh ${standardflags} -l ${logfile} -r \
+	--title "check 64bit int" \
+	checkint64.cxx
+    ;;
+    ( * )
+    echo "please test explicity 32/64 bit versions" && exit 1 ;;
+esac
