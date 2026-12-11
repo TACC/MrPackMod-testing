@@ -1,9 +1,10 @@
 #!/bin/bash
 
 function usage () {
-    echo "Usage: $0 [ -h ] [ -c compiler ] [ -v version ] [ -p python ] [ -s systemmodules ]"
+    echo "Usage: $0 [ -h ] [ -c compiler ] [ -f configuration ] [ -v version ] [ -p python ] [ -s systemmodules ]"
 }
 
+configuration=Configuration
 selectcompiler=
 pkgversion=$( mpm.py version )
 python=
@@ -13,6 +14,8 @@ while [ $# -gt 0 ] ; do
 	usage && exit 0
     elif [ "$1" = "-c" ] ; then
 	shift && selectcompiler=$1 && shift
+    elif [ "$1" = "-f" ] ; then
+	shift && configuration=$1 && shift
     elif [ "$1" = "-p" ] ; then
 	shift && python=$1 && shift
     elif [ "$1" = "-s" ] ; then
@@ -74,7 +77,7 @@ for compiler in $( cat ../compilers_${host}.sh ) ; do
 	SYSTEMMODULES="${systemmodules}" \
 	     PACKAGEVERSION=${pkgversion} \
 	     REGRESSIONHEADEREXTRA=", compiler=${compilermodule}" \
-	     mpm.py regression
+	     mpm.py -c ${configuration} regression
     fi
     echo
 done

@@ -49,5 +49,7 @@ int main(int argc,char **argv) {
   cout << "Hpx not enabled\n";
 #endif
 
+  Kokkos::finalize();
+
   return 0;
 }
