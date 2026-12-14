@@ -35,4 +35,3 @@ echo "State of package: ${package} " \
               if (ecount>0) { printf("Errors:") ; for (ekey in errors) printf(" %s",ekey) ; printf("\n"); }
             }
         ' 
-    2>&1 | tee ${package}_summary.log

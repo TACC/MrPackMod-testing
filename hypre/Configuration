@@ -4,8 +4,10 @@
 ##
 ################################################################
 
+INTWIDTH = 0
+INTWIDTH==0 abort Please specify explicitly INTWIDTH=32/64
 PACKAGE = hypre
-PACKAGEVERSION = 3.2.1-i32
+PACKAGEVERSION = 3.2.1-i${INTWIDTH}
 MODE = mpi
 
 EXISTENCETEST = \

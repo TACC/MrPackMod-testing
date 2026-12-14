@@ -27,9 +27,14 @@ for p in \
 done
 
 # packages with multiple versions
-( cd hdf5 && ../summarize_package.sh ${trace} )
-( cd hdf5 && ../summarize_package.sh -v 1.14.3 ${trace} )
+summary=summary.txt
+rm -f $summary && touch $summary
+( cd hdf5 && ../summarize_package.sh ${trace} )            2>&1 | tee -a $summary
+( cd hdf5 && ../summarize_package.sh -v 1.14.3 ${trace} )  2>&1 | tee -a $summary
 
-( cd kokkos && ../summarize_package.sh -v 4.6.01-omp  ${trace} )
-( cd kokkos && ../summarize_package.sh -v 4.6.01-cuda ${trace} )
-( cd kokkos && ../summarize_package.sh -v 4.6.01-sycl ${trace} )
+( cd kokkos && ../summarize_package.sh -v 4.6.01-omp  ${trace} ) 2>&1 | tee -a $summary
+( cd kokkos && ../summarize_package.sh -v 4.6.01-cuda ${trace} ) 2>&1 | tee -a $summary
+( cd kokkos && ../summarize_package.sh -v 4.6.01-sycl ${trace} ) 2>&1 | tee -a $summary
+
+echo -e "\nSee $summary for listing\n"
+
