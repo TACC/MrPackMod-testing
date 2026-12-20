@@ -5,7 +5,8 @@ MODE = mpi
 EXISTENCETEST = \
 		     --title "C header" \
 		     --dir inc pnetcdf.h
-EXISTENCETEST = \
+COMPILER==gcc note GCC version does not have Fortran
+COMPILER!=gcc EXISTENCETEST = \
 		     --title "fortran module" \
 		     --dir inc pnetcdf.mod
 EXISTENCETEST = \
