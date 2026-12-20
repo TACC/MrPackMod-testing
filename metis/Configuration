@@ -1,5 +1,5 @@
 PACKAGE = metis
-PACKAGEVERSION = git20250821
+PACKAGEVERSION = 5.2.1.4
 MODE = seq
 
 EXISTENCETEST = \
@@ -11,7 +11,6 @@ EXISTENCETEST = \
     --dir lib --ldd libmetis.so
 
 CMAKETEST = \
-    -t 1 \
     --title "can we compile C" \
     has.c
 
