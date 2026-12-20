@@ -1,8 +1,13 @@
 PACKAGE = entity
-PACKAGEVERSION = 1.4.4
+VERSIONEXTRA = none
+VERSIONEXTRA==none abort Please set explicitly VERSIONEXTRA=mpi/cuda
+PACKAGEVERSION = 1.5.8-${VERSIONEXTRA}
 MODE = mpi
 
+# ldd problem on libntt_*:
+# https://github.com/entity-toolkit/entity/issues/251
 EXISTENCETEST = \
 	      --title "binary" \
-	      --dir bin entity.xc
+	      --ldd \
+	      --dir bin entity_accretion.xc
 
