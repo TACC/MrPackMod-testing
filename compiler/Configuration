@@ -1,0 +1,6 @@
+PACKAGE = dummy
+PACKAGEVERSION = 1.0
+MODE = core
+
+EXISTENCETEST = dummy.c
+
