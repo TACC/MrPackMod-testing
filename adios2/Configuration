@@ -1,5 +1,7 @@
 PACKAGE = adios2
-PACKAGEVERSION = 2.12.1
+VERSIONEXTRA = none
+VERSIONEXTRA==none abort Please set explicit VERSIONEXTRA as mpi/cuda
+PACKAGEVERSION = 2.12.1-${VERSIONEXTRA}
 MODE = mpi
 
 EXISTENCETEST = \
@@ -18,3 +20,7 @@ CMAKETEST = \
 CMAKETEST = \
 	  --title "can we compile and run Fortran" \
 	  values.F90
+
+VERSIONEXTRA==cuda CMAKETEST = \
+          --title "can we compile and run Cuda" \
+	  cuda_dump.cxx
