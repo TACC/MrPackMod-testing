@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.18)
-project(adios_cuda_test CXX)
+project( ${PROJECTNAME} CXX)
+
 find_package(ADIOS2 REQUIRED)
 find_package(CUDAToolkit REQUIRED)
-add_executable(test_adios_cuda test_adios_cuda.cpp)
-target_link_libraries(test_adios_cuda adios2::cxx11 CUDA::cudart)
+
+add_executable(${PROJECTNAME} ${PROJECTNAME}.cpp)
+target_link_libraries(${PROJECTNAME} adios2::cxx11 CUDA::cudart)
+
+install(TARGETS ${PROJECTNAME} DESTINATION . )
