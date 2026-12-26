@@ -27,17 +27,26 @@ with open( f"{home}/Software/all_packages/repertoire.txt") as repertoire:
                 start = True
             else:
                 continue
-        if p in no_tests:
-            print( f"Package {p} no test configuration defined yet" )
-            continue
         if args.list:
             print( f"Package: {p}" )
             continue
+        if p in no_tests:
+            print( f"Package {p} no test configuration defined yet" )
+            continue
+        else:
+            print( f"\n================ Testing package: {p}" )
         run_results = subprocess.run( f"cd {home}/Testing/{p} && mpm.py regression",
                                       shell=True, capture_output=True, text=True)
         out = run_results.stdout
         if fail := re.search( r'FAILURE:?\s*(.*)',out ):
-            print( f"Package {p} failed with: {fail.groups()[0]}" )
-        err = run_results.stderr
-        print(err)
-        
+            testname = ""; count = -1
+            for line in out.splitlines():
+                if line.startswith("Test"): testname = line
+                if count==0: break
+                if line.startswith("FAILURE"):
+                    print(testname)
+                    count = 3
+                if count>0:
+                    print(line); count -= 1
+        else:
+            print( "All tests passed successfully" )

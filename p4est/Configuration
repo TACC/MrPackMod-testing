@@ -1,5 +1,5 @@
 PACKAGE = p4est
-PACKAGEVERSION = 2.8.7
+PACKAGEVERSION = 2.8.8
 MODE = mpi
 
 # https://github.com/cburstedde/p4est/issues/359
