@@ -10,10 +10,21 @@ find_package( PkgConfig REQUIRED )
 pkg_check_modules( P4EST REQUIRED p4est )
 pkg_check_modules( SC REQUIRED libsc )
 
+##
+## Weird. It looks like only the `INCLUDEDIR' variable is non-null
+##
 message( STATUS "P4est includes: ${P4EST_INCLUDE_DIRS}" )
+message( STATUS "P4est includes: ${P4EST_INCLUDEDIR}" )
+message( STATUS "P4est cflags: ${P4EST_CFLAGS}" )
 message( STATUS "P4est library dirs: ${P4EST_LIBRARY_DIRS}" )
 message( STATUS "P4est libraries: ${P4EST_LIBRARIES}" )
 
+target_include_directories(
+        ${PROJECTNAME} PUBLIC
+        ${MPI_C_INCLUDE_DIRS}
+        ${P4EST_INCLUDEDIR}
+        ${SC_INCLUDEDIR}
+        )
 target_include_directories(
         ${PROJECTNAME} PUBLIC
         ${MPI_C_INCLUDE_DIRS} 
