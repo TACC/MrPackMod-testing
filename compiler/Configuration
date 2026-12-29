@@ -1,6 +1,18 @@
 PACKAGE = dummy
-PACKAGEVERSION = 1.0
+PACKAGE==dummy abort Please set explicitly PACKAGE / PACKAGEVERSION
+PACKAGEVERSION = 0.0
+PACKAGEVERSION==0.0 abort Please set explicitly PACKAGEVERSION
 MODE = core
 
-EXISTENCETEST = dummy.c
+COMPILER==nvidia EXISTENCETEST = --dir bin --ldd nvc
+
+CMAKETEST = \
+	  --title "hello world" \
+	  hello.c
+
+CMAKETEST = \
+	  --title "do we have limits.h" \
+	  limits.c
+
+#EXISTENCETEST = dummy.c
 
