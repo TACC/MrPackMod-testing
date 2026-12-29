@@ -14,5 +14,9 @@ CMAKETEST = \
 	  --title "do we have limits.h" \
 	  limits.c
 
+CMAKETEST = \
+	  --title "do we have GNUC" \
+	  gnuc.c
+
 #EXISTENCETEST = dummy.c
 
